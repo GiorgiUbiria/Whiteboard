@@ -24,3 +24,6 @@ Thumbs.db
 
 # Project specific
 *.whl
+
+# Documentation
+GIT_SETUP_OPTIONAL.md
