@@ -2,92 +2,83 @@
 """
 Text Tool - Text input
 
-TODO: YOUR ASSIGNMENT - Implement the Text Tool Module
+YOUR TASK: Implement the TextTool class to enable adding text to the canvas.
 
-DESCRIPTION:
-The Text Tool allows users to add text to the canvas by double-clicking at a position.
-It should open a dialog for text input and then create text at the clicked location.
+This module allows users to add text to the canvas by double-clicking at a position.
+A dialog will appear asking for text input, and the text will be created at the clicked location.
 
-RESOURCES:
-- Base Tool Documentation: See src/modules/base_tool.py
-- Tkinter Canvas Documentation: https://docs.python.org/3/library/tkinter.html#canvas-objects
-- Tkinter simpledialog: https://docs.python.org/3/library/tkinter.simpledialog.html
-- Project README: See README.md in project root
-
-VIDEO GUIDES:
-- How to clone repository: https://www.youtube.com/watch?v=q9wc7hUrW8U
-- How to create Pull Request: https://www.youtube.com/watch?v=nCKdihvneS0
-
-IMPLEMENTATION GUIDE:
-1. This class should inherit from BaseTool
-2. Implement on_double_click() method (note: not on_click)
-3. Use tkinter.simpledialog.askstring() to get text input
-4. Use canvas.create_text() to add text to canvas
-5. Access canvas.current_color for text color
-
-STEP-BY-STEP:
-1. In __init__, call super().__init__(canvas) and initialize any variables needed
-   (Hint: You might want to track the text item ID, though it's optional)
-   
-2. In on_double_click(event), implement the text input functionality:
-   - Import simpledialog at the top: from tkinter import simpledialog
-   - Use simpledialog.askstring("Title", "Prompt", initialvalue="") to get user input
-   - Check if user entered text (not None and not empty)
-   - If text provided, use canvas.create_text() to create text item
-   - Position at event.x, event.y
-   - Use canvas.current_color for fill color
-   - Set font like ("Arial", 12)
-
-EXAMPLE CODE STRUCTURE:
-- simpledialog.askstring("Text Input", "Enter text:", initialvalue="")
-- canvas.create_text(x, y, text="...", fill=color, font=("Arial", 12))
-
-TESTING:
-- Select Text Tool
-- Double-click on canvas - dialog should appear
-- Enter text and click OK - text should appear at click location
-- Try different colors
+IMPORTANT: 
+- DO NOT modify base_tool.py or any other files
+- Your implementation should work with the existing canvas system
+- Test your implementation by running: python src/main.py
+- Note: This tool uses on_double_click() instead of on_click()
 """
 
 from tkinter import simpledialog
 from modules.base_tool import BaseTool
 
 class TextTool(BaseTool):
-    """Tool for adding text to the canvas"""
+    """
+    Tool for adding text to the canvas
+    
+    This tool should:
+    1. Show a text input dialog when user double-clicks
+    2. Create text on the canvas at the click location
+    3. Use the canvas's current_color for text color
+    4. Use a readable font (e.g., Arial, size 12)
+    """
     
     def __init__(self, canvas):
-        # TODO: Call super().__init__(canvas) to initialize base class
-        # TODO: Initialize any variables you need (optional: track text_id)
-        super().__init__(canvas)
-        self.text_id = None
+        """
+        Initialize the text tool
+        
+        TODO: 
+        - Call the parent class constructor using super()
+        - Optionally initialize a variable to track the text item ID
+          (Hint: self.text_id = None)
+        """
+        # TODO: Call parent constructor
+        # super().__init__(canvas)
+        
+        # TODO: Initialize text_id variable (optional, for tracking)
+        # self.text_id = None
+        pass
     
     def on_double_click(self, event):
         """
-        TODO: Handle double click to add text
+        Handle double-click event to add text
         
-        This is called when user double-clicks on the canvas.
-        You should:
-        1. Show a dialog to get text input from user
-        2. If user provided text, create a text item on the canvas
-        3. Position text at event.x, event.y
+        This is called when the user double-clicks the mouse on the canvas.
+        You should show a dialog to get text input, then create text on the canvas.
         
-        Hint: Use simpledialog.askstring("Text Input", "Enter text:", initialvalue="")
-        Hint: Use self.canvas.create_text(event.x, event.y, text=..., fill=..., font=...)
-        Hint: Use self.canvas.current_color for text color
-        Hint: Font can be ("Arial", 12)
+        TODO:
+        1. Use simpledialog.askstring() to show a dialog and get text from user
+           - Title: "Text Input"
+           - Prompt: "Enter text:"
+           - Initial value: "" (empty string)
+        2. Check if the user provided text (not None and not empty string)
+        3. If text was provided, use self.canvas.create_text() to create text
+           - Position: event.x, event.y (where user double-clicked)
+           - Text: the text entered by user
+           - Fill color: self.canvas.current_color
+           - Font: ("Arial", 12) or similar
+        
+        HINT: 
+        - simpledialog.askstring("Title", "Prompt", initialvalue="") returns the text or None
+        - canvas.create_text(x, y, text="...", fill="color", font=("Arial", 12))
+        - Store the result in self.text_id if you want to track it
         """
-        # TODO: Implement this method
-        # Step 1: Get text input from user using simpledialog.askstring()
-        text = simpledialog.askstring(
-            "Text Input",
-            "Enter text:",
-            initialvalue=""
-        )
-        # Step 2: If text is provided (not None and not empty), create text on canvas
-        if text:
-            self.text_id = self.canvas.create_text(
-                event.x, event.y,
-                text=text,
-                fill=self.canvas.current_color,
-                font=("Arial", 12)
-            )
+        # TODO: Show dialog to get text input from user
+        # text = simpledialog.askstring("Text Input", "Enter text:", initialvalue="")
+        
+        # TODO: Check if text was provided (not None and not empty)
+        # if text:
+        
+        # TODO: Create text on canvas at the click position
+        # self.text_id = self.canvas.create_text(
+        #     event.x, event.y,
+        #     text=text,
+        #     fill=self.canvas.current_color,
+        #     font=("Arial", 12)
+        # )
+        pass
